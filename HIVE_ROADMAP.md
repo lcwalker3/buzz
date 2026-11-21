@@ -112,6 +112,9 @@ Homebrew services; S3 → local MinIO.
       - [x] Flutter: `shared_preferences` 2.5.5 → 2.5.6 (app settings,
             read state, theme, community and relay choices). Lockfile-only;
             the platform packages (`_android`, `_foundation`) were left as is.
+      - [x] Flutter: `url_launcher` 6.3.2 → 6.3.3 (opening links, mail
+            and browser sign-in recovery). Lockfile-only; the platform
+            packages (`_android`, `_ios`, …) were left as is.
 
 ## Phase 6 — Remove every "buzz" (owner decision 2026-11-18)
 Scope at start: ~45k occurrences in 3,324 files, 30 crates, ~1,400 paths.
@@ -372,3 +375,14 @@ stored on the phone) — only names in code.
   `--timeout`). Not verified on the phone. Next Flutter candidates, one per
   run: `url_launcher`, `share_plus`. Tailscale, phone install and owner
   pubkey still wait on the owner.
+- 2026-11-21 (auto): Phase 4, Flutter: `url_launcher` 6.3.2 → 6.3.3 via
+  `flutter pub upgrade url_launcher`; pubspec.lock is the only file changed
+  (one package; its platform packages stay on their current versions).
+  flutter analyze clean; flutter test with a 120 s per-test timeout for
+  test/shared and test/features/channels, invites, settings, onboarding
+  (the url_launcher users) passes, 4,384 tests (60 skipped). dart format
+  still flags only the two pre-existing files. The full-suite hang from the
+  last run was not investigated. Not verified on the phone. Next Flutter
+  candidates, one per run: `share_plus`, then the `url_launcher_*`
+  platform packages. Tailscale, phone install and owner pubkey still wait
+  on the owner.
